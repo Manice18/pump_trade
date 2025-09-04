@@ -1,0 +1,22 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+pump_trade = "3j5WZSW6ZGbdNE9FBvn5fjJUt4HZzqTCKbuvLugps6cM"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "./keys/admin_key.json"
+
+[scripts]
+buy = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/buy.ts"
+create-global-config = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/create-global-config.ts"
+sell = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/sell.ts"
+update-global-config = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/update-global-config.ts"
